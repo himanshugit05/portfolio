@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Himanshu Gupta · Data & Quant Analyst</title>
-  <meta name="description" content="Himanshu Gupta — final-year engineering student turning messy financial and business data into decisions with SQL, Python, statistics and ML." />
+  <meta name="description" content="Himanshu Gupta: final-year engineering student turning messy financial and business data into decisions with SQL, Python, statistics and ML. Interactive case studies inside." />
   <meta property="og:title" content="Himanshu Gupta · Data & Quant Analyst" />
-  <meta property="og:description" content="Regime-aware portfolio research, churn analytics, fraud detection — built and validated end to end." />
+  <meta property="og:description" content="Regime-aware portfolio research, churn analytics and fraud detection, each with interactive charts built from the real results." />
   <meta property="og:image" content="assets/img/fig_equity.png" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23f2a541' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Cpath d='M12 44 L24 32 L33 38 L52 18' stroke='%23f5a524' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -19,28 +20,35 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
 
+  <!-- NAV -->
   <header class="nav" id="top">
-    <div class="wrap nav__inner">
+    <div class="nav__pill">
       <a href="#top" class="brand" aria-label="Home">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><path d="M10 46 L24 32 L34 39 L54 17" /></svg>
-        </span>
-        <span>Himanshu Gupta</span>
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 46 L24 32 L34 39 L54 17" /></svg></span>
+        <span class="brand__name">Himanshu</span>
       </a>
       <nav class="nav__links" id="navlinks" aria-label="Primary">
-        <a href="#work">Work</a>
+        <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#work">Case study</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav__actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <button class="kbd-btn hide-sm" id="cmdOpen" aria-label="Open command menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+          <span>Jump to</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
         </button>
-        <a class="btn btn--sm btn--solid hide-sm" href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn btn--primary btn--sm hide-sm" href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <button class="icon-btn show-sm" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -53,202 +61,265 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot"></span> Open to Data / Business / Quant Analyst roles · 2027</p>
-          <h1>I turn messy financial and business data into <em>decisions you can defend.</em></h1>
-          <p class="lede">Final-year engineering student at LNMIIT Jaipur. I work across SQL, Python and Excel: cleaning the data, building the model, and then checking hard whether the result is real before anyone acts on it.</p>
+          <p class="badge"><span class="pulse"></span> Open to analyst roles · Graduating May 2027</p>
+          <h1>
+            <span class="h1__line">Himanshu Gupta.</span>
+            <span class="h1__line h1__muted">I turn messy data into</span>
+            <span class="h1__line"><em class="grad">decisions you can defend.</em></span>
+          </h1>
+          <p class="lede">
+            <span class="rotator" aria-live="polite"><span id="role">Data Analyst</span></span>
+            in the making at LNMIIT Jaipur. I work with SQL, Python, statistics and ML, and I stress-test every result before anyone acts on it.
+          </p>
           <div class="cta">
-            <a class="btn btn--solid" href="#work">See my work <span aria-hidden="true">→</span></a>
-            <a class="btn" href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-            <a class="btn btn--ghost" href="https://github.com/himanshugit05" target="_blank" rel="noopener">
-              <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-              GitHub
+            <a class="btn btn--primary" href="#work">Explore the case study <span aria-hidden="true">→</span></a>
+            <a class="btn" href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Resume
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/himanshugit05" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://linkedin.com/in/himanshu-gupta-46b7b0282" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>
             </a>
           </div>
         </div>
 
-        <aside class="ticker" aria-label="Highlights">
-          <div class="ticker__head">
-            <span>at a glance</span><span class="mono muted">updated Nov 2026</span>
+        <!-- Live terminal -->
+        <aside class="terminal spot" aria-label="Animated replay of the regime model, 2015 to 2026">
+          <div class="terminal__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono">regime_model.replay()</span>
+            <button class="terminal__play" id="replayToggle" aria-label="Pause replay">❚❚</button>
           </div>
-          <dl class="ticker__rows">
-            <div><dt>Years of daily NSE data backtested</dt><dd class="mono">12</dd></div>
-            <div><dt>Transactions modelled (fraud)</dt><dd class="mono">284,807</dd></div>
-            <div><dt>Bugs found &amp; fixed in my own backtest</dt><dd class="mono">20</dd></div>
-            <div><dt>Automated tests guarding the results</dt><dd class="mono">150+</dd></div>
-            <div><dt>NSE sectors allocated by regime</dt><dd class="mono">10</dd></div>
-          </dl>
-          <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-            <path class="spark__bench" d="M0 40 L20 44 L40 48 L60 42 L80 38 L100 36 L120 30 L140 34 L160 52 L180 30 L200 22 L220 18 L240 24 L260 14 L280 20 L300 12"/>
-            <path class="spark__strat" d="M0 40 L20 40 L40 41 L60 38 L80 36 L100 34 L120 31 L140 32 L160 38 L180 29 L200 24 L220 20 L240 22 L260 16 L280 18 L300 14"/>
-          </svg>
+          <div class="terminal__body">
+            <div class="terminal__top">
+              <div>
+                <p class="t-label">Date</p>
+                <p class="t-date mono" id="tDate">2015-01-02</p>
+              </div>
+              <div class="t-regime" id="tRegime" data-r="Sideways">Sideways</div>
+            </div>
+            <canvas id="heroChart" aria-hidden="true"></canvas>
+            <div class="t-legend mono"><span><i class="sw sw--strat"></i>Strategy <b id="tStrat">₹10.0L</b></span><span><i class="sw sw--nifty"></i>Nifty 50 <b id="tNifty">₹10.0L</b></span></div>
+            <div class="t-probs">
+              <div class="t-prob"><span>P(Bull)</span><span class="t-track"><span class="t-fill t-fill--bull" id="pBull"></span></span><b class="mono" id="vBull">0%</b></div>
+              <div class="t-prob"><span>P(Side)</span><span class="t-track"><span class="t-fill t-fill--side" id="pSide"></span></span><b class="mono" id="vSide">0%</b></div>
+              <div class="t-prob"><span>P(Bear)</span><span class="t-track"><span class="t-fill t-fill--bear" id="pBear"></span></span><b class="mono" id="vBear">0%</b></div>
+            </div>
+          </div>
         </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats">
+          <div class="stat-tile spot"><dt>Years of NSE data backtested</dt><dd class="mono"><span data-count="12">0</span></dd></div>
+          <div class="stat-tile spot"><dt>Transactions modelled</dt><dd class="mono"><span data-count="284807">0</span></dd></div>
+          <div class="stat-tile spot"><dt>Bugs found in my own backtest</dt><dd class="mono"><span data-count="20">0</span></dd></div>
+          <div class="stat-tile spot"><dt>Automated tests</dt><dd class="mono"><span data-count="150">0</span>+</dd></div>
+        </dl>
+      </div>
+
+      <div class="marquee" aria-label="Tools I use">
+        <div class="marquee__track">
+          <span>Python</span><span>SQL</span><span>Pandas</span><span>scikit-learn</span><span>statsmodels</span><span>Power BI</span><span>Excel</span><span>hmmlearn</span><span>SciPy</span><span>TensorFlow</span><span>FastAPI</span><span>React</span><span>Git</span><span>Streamlit</span>
+          <span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Pandas</span><span aria-hidden="true">scikit-learn</span><span aria-hidden="true">statsmodels</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Excel</span><span aria-hidden="true">hmmlearn</span><span aria-hidden="true">SciPy</span><span aria-hidden="true">TensorFlow</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">React</span><span aria-hidden="true">Git</span><span aria-hidden="true">Streamlit</span>
+        </div>
       </div>
     </section>
 
-    <!-- FEATURED CASE STUDY -->
+    <!-- CASE STUDY -->
     <section class="section" id="work">
       <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">01 · Featured case study</p>
-          <h2>Regime-Aware Portfolio Construction</h2>
-          <p class="section__sub">An Indian-equity strategy that works out whether the market is in a <b>Bull, Sideways or Bear</b> state and changes its sector allocation to match. The goal was to match Nifty 50 returns while taking far less risk.</p>
-          <div class="tags">
-            <span>Python</span><span>hmmlearn</span><span>scikit-learn</span><span>SciPy SLSQP</span><span>Black-Litterman</span><span>FastAPI</span><span>React + ECharts</span><span>pytest</span>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>01</span> Featured case study</p>
+          <h2>Regime-Aware <em>Portfolio Construction</em></h2>
+          <p class="sec-sub">A strategy for Indian equities that reads the market each day as <b class="c-bull">Bull</b>, <b class="c-side">Sideways</b> or <b class="c-bear">Bear</b> and shifts money between 10 NSE sectors, gold, silver and cash to match. <b>The goal: Nifty-like returns with far less pain.</b> Everything below is the real backtest output, so try it yourself.</p>
+        </header>
+
+        <div class="explorer spot reveal" id="explorer">
+          <div class="explorer__controls">
+            <div class="seg" role="tablist" aria-label="Chart view">
+              <button class="seg__btn is-on" role="tab" aria-selected="true" data-view="growth">Growth</button>
+              <button class="seg__btn" role="tab" aria-selected="false" data-view="drawdown">Drawdown</button>
+              <button class="seg__btn" role="tab" aria-selected="false" data-view="regimes">Regimes</button>
+              <button class="seg__btn" role="tab" aria-selected="false" data-view="alloc">Allocation</button>
+            </div>
+            <div class="seg seg--small" aria-label="Rebalancing frequency">
+              <span class="seg__label">Rebalance</span>
+              <button class="seg__btn is-on" data-win="3m">3M</button>
+              <button class="seg__btn" data-win="4m">4M</button>
+              <button class="seg__btn" data-win="6m">6M</button>
+              <button class="seg__btn" data-win="12m">12M</button>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi"><p>CAGR</p><b class="mono" data-kpi="cagr">-</b><span>Nifty <i class="mono" data-kpi="b_cagr">-</i></span></div>
+            <div class="kpi kpi--good"><p>Volatility</p><b class="mono" data-kpi="vol">-</b><span>Nifty <i class="mono" data-kpi="b_vol">-</i></span></div>
+            <div class="kpi kpi--good"><p>Max drawdown</p><b class="mono" data-kpi="max_dd">-</b><span>Nifty <i class="mono" data-kpi="b_dd">-</i></span></div>
+            <div class="kpi kpi--good"><p>Sharpe ratio</p><b class="mono" data-kpi="sharpe">-</b><span>Nifty <i class="mono" data-kpi="b_sharpe">-</i></span></div>
+            <div class="kpi"><p>Beta to Nifty</p><b class="mono" data-kpi="beta">-</b><span>1.00 = moves with market</span></div>
+          </div>
+
+          <div class="chart" id="regimeChart" role="img" aria-label="Interactive chart of the strategy versus Nifty 50"></div>
+          <p class="chart-hint mono" id="chartHint">Drag the slider or scroll on the chart to zoom · hover for exact values</p>
+        </div>
+        <p class="footnote">Walk-forward backtest, 2 Jan 2015 – 18 Nov 2026, net of 15 bps/side costs, 3 staggered tranches. Nifty 50 is the price index (no dividends). Drawdown depends on the start date: later 2015 start dates give deeper falls.</p>
+
+        <!-- Calculator + pipeline -->
+        <div class="duo">
+          <div class="calc spot reveal">
+            <p class="kicker kicker--sm">What would it have meant for you?</p>
+            <label class="calc__label" for="amt">If you had invested <b class="mono" id="amtOut">₹10,00,000</b> in Jan 2015…</label>
+            <input type="range" id="amt" min="100000" max="5000000" step="100000" value="1000000" />
+            <div class="calc__grid">
+              <div><p>Strategy today</p><b class="mono" id="cStrat">-</b></div>
+              <div><p>Nifty 50 today</p><b class="mono" id="cNifty">-</b></div>
+              <div class="calc__pain"><p>Worst fall you'd have sat through</p><b class="mono"><span id="cDdS">-</span> <small>vs</small> <span id="cDdN">-</span></b></div>
+            </div>
+            <p class="calc__note">Similar ending wealth, but in March 2020 the Nifty investor watched <b id="cPainDiff">-</b> more vanish. That gap is what makes people panic-sell.</p>
+          </div>
+
+          <div class="pipe spot reveal">
+            <p class="kicker kicker--sm">How it works: click a step</p>
+            <ol class="pipe__steps" role="tablist">
+              <li><button class="pipe__btn is-on" data-step="0"><span class="mono">01</span>Data</button></li>
+              <li><button class="pipe__btn" data-step="1"><span class="mono">02</span>Features</button></li>
+              <li><button class="pipe__btn" data-step="2"><span class="mono">03</span>Regime</button></li>
+              <li><button class="pipe__btn" data-step="3"><span class="mono">04</span>Allocate</button></li>
+              <li><button class="pipe__btn" data-step="4"><span class="mono">05</span>Validate</button></li>
+            </ol>
+            <div class="pipe__panel" id="pipePanel" aria-live="polite"></div>
           </div>
         </div>
 
-        <div class="kpis">
-          <div class="kpi">
-            <p class="kpi__label">Annual return (CAGR)</p>
-            <p class="kpi__value mono">9.6–10.5%</p>
-            <p class="kpi__vs">Nifty 50: <span class="mono">9.8%</span></p>
-            <p class="kpi__note">Matches the index</p>
+        <!-- Audit -->
+        <div class="audit spot reveal">
+          <div class="audit__copy">
+            <p class="kicker kicker--sm">The part I'm proudest of</p>
+            <h3>I tried to break my own results, and found 20 problems.</h3>
+            <p>An early version showed a much higher return. Instead of putting that on my resume, I audited the pipeline line by line. Each fix made the numbers less flattering and more believable. What's above is what survived.</p>
+            <div class="audit__nums">
+              <div><b class="mono" data-count="20">0</b><span>bias &amp; data issues fixed</span></div>
+              <div><b class="mono"><span data-count="150">0</span>+</b><span>pytest tests</span></div>
+              <div><b class="mono">3.9→0.8</b><span>pts timing-luck spread (tranching)</span></div>
+              <div><b class="mono">21→1</b><span>min run time (parallel + cache)</span></div>
+            </div>
           </div>
-          <div class="kpi kpi--good">
-            <p class="kpi__label">Volatility</p>
-            <p class="kpi__value mono">~9.3%</p>
-            <p class="kpi__vs">Nifty 50: <span class="mono">16.0%</span></p>
-            <p class="kpi__note">≈42% less risk</p>
-          </div>
-          <div class="kpi kpi--good">
-            <p class="kpi__label">Worst fall (Max drawdown)<sup>†</sup></p>
-            <p class="kpi__value mono">−17 to −19%</p>
-            <p class="kpi__vs">Nifty 50: <span class="mono">−38.4%</span></p>
-            <p class="kpi__note">COVID crash, 2020</p>
-          </div>
-          <div class="kpi kpi--good">
-            <p class="kpi__label">Sharpe ratio</p>
-            <p class="kpi__value mono">0.34–0.43</p>
-            <p class="kpi__vs">Nifty 50: <span class="mono">0.26</span></p>
-            <p class="kpi__note">1.3–1.7× the index</p>
-          </div>
-        </div>
-        <p class="footnote">Walk-forward backtest, Jan 2015 – Nov 2026, net of 15 bps/side costs. Ranges cover all four rebalancing frequencies (3/4/6/12 months, 3 staggered tranches) instead of quoting the best one. <sup>†</sup>Drawdown depends on the start date; later starts in 2015 give a deeper fall.</p>
-
-        <figure class="figure">
-          <div class="figure__frame"><img src="assets/img/fig_equity.png" alt="Growth of ₹10 lakh: strategy vs Nifty 50, 2015 to 2026. The strategy ends at ₹29.8–32.7 lakh with a much shallower dip in 2020." loading="lazy" /></div>
-          <figcaption>₹10 lakh invested in Jan 2015. The strategy finishes in the same range as Nifty, but with a far smaller fall in the March 2020 crash.</figcaption>
-        </figure>
-
-        <div class="pipeline" aria-label="How the strategy works">
-          <div class="step"><span class="step__n mono">1</span><h3>Data</h3><p>Yahoo Finance: 10 NSE sector indices, Nifty 50, gold and silver ETFs, India and US VIX, DXY, Brent crude, USD/INR. Bad data points are filtered out, but real crashes are kept.</p></div>
-          <div class="step"><span class="step__n mono">2</span><h3>Features</h3><p>16 daily signals: 5/21/63-day returns, volatility ratios, 12-minus-1 momentum and percentile-ranked fear gauges. US data is lagged a day so nothing comes from the future.</p></div>
-          <div class="step"><span class="step__n mono">3</span><h3>Regime model</h3><p>An HMM and a GMM ensemble, combined by Bayesian model averaging, gives daily probabilities: P(Bull), P(Sideways), P(Bear).</p></div>
-          <div class="step"><span class="step__n mono">4</span><h3>Allocate</h3><p>The Bull and Bear allocations are blended by those probabilities. Within each, sectors are weighted by max-Sharpe optimisation (SLSQP) with a Black-Litterman prior and a 45% cap per sector.</p></div>
-          <div class="step"><span class="step__n mono">5</span><h3>Validate</h3><p>Walk-forward testing that retrains at every rebalance and includes transaction costs and staggered tranches, plus a Deflated Sharpe check against overfitting.</p></div>
-        </div>
-
-        <div class="split">
-          <figure class="figure">
-            <div class="figure__frame"><img src="assets/img/fig_regimes.png" alt="Nifty 50 price with the model's daily Bull, Sideways and Bear probabilities underneath." loading="lazy" /></div>
-            <figcaption>What the model believed each day. Bear (orange) dominates late 2018–2019 and early 2020.</figcaption>
-          </figure>
-          <figure class="figure">
-            <div class="figure__frame"><img src="assets/img/fig_drawdown.png" alt="Drawdown chart: strategy worst fall −18.7% vs Nifty 50 −38.4%." loading="lazy" /></div>
-            <figcaption>Fall from the previous peak. The shaded grey area is Nifty 50.</figcaption>
-          </figure>
-        </div>
-
-        <div class="callout">
-          <div class="callout__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>
-          </div>
-          <div>
-            <h3>The part I'm proudest of: auditing my own results</h3>
-            <p>An early version reported a much higher return. Before trusting it, I audited the pipeline and found <b>20 issues</b>, including look-ahead bias, trades executed on the same day as the signal, mislabelled HMM states, missing transaction costs and a CAGR/Sharpe formula error. I fixed them, added <b>150+ unit tests</b> and staggered tranches. Staggering cut the gap between best and worst rebalance timing from 3.9 to 0.8 percentage points. The numbers above are what survived that audit.</p>
-            <p class="muted">Extensions: a crude-oil shock decomposition with sector betas, a sector valuation (P/E, P/B) study, and a React + FastAPI dashboard that cut a full run from 21 minutes to about 1.</p>
-          </div>
+          <ul class="audit__list" id="auditList">
+            <li>Look-ahead bias: features using tomorrow's data</li>
+            <li>Same-day execution: trading on the close that made the signal</li>
+            <li>US/India time-zone misalignment (US data lagged 1 day)</li>
+            <li>HMM/GMM states combined by number instead of by name</li>
+            <li>No transaction costs, and free daily rebalancing</li>
+            <li>Yahoo data glitches (while real crashes are kept)</li>
+            <li>CAGR on 252 days/yr (NSE trades ~246) + non-standard Sharpe</li>
+            <li>Deflated Sharpe to account for every variant I tried</li>
+          </ul>
         </div>
 
         <div class="links-row">
-          <a class="btn" href="https://github.com/himanshugit05/Regime-Aware-Dynamic-portfolio-construction" target="_blank" rel="noopener">View code on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/himanshugit05/Regime-Aware-Dynamic-portfolio-construction" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a>
+          <span class="tags"><span>hmmlearn</span><span>scikit-learn</span><span>SciPy SLSQP</span><span>Black-Litterman</span><span>FastAPI</span><span>React</span></span>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section section--alt" id="projects">
+    <!-- PROJECTS BENTO -->
+    <section class="section" id="projects">
       <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">02 · More projects</p>
-          <h2>Business analytics, risk and ML</h2>
-          <p class="section__sub">Each project starts from a business question, not a model.</p>
-        </div>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>02</span> More projects</p>
+          <h2>Business questions, <em>answered with data</em></h2>
+          <p class="sec-sub">Every card is interactive and runs on the real numbers from each notebook.</p>
+        </header>
 
-        <article class="project project--wide">
-          <div class="project__body">
-            <div class="project__meta"><span class="pill">SQL + Python</span><span class="mono muted">Aug – Sep 2026</span></div>
+        <div class="bento">
+          <!-- Churn -->
+          <article class="card card--churn spot reveal" data-skills="SQL Pandas EDA KPI Seaborn">
+            <div class="card__head">
+              <span class="pill">SQL + Python</span><span class="mono dim">Aug – Sep 2026</span>
+            </div>
             <h3>Customer Churn Analysis</h3>
-            <p class="project__q">Question: <i>which customers leave, and how much revenue walks out with them?</i></p>
-            <ul class="bullets">
-              <li>Merged 3 relational tables (customers, subscriptions, support) in SQLite into one analysis-ready dataset. Along the way I fixed a <b>one-to-many join that was silently duplicating customers</b>.</li>
-              <li>Built churn, complaint-count and tenure features, plus the KPIs: churn rate, ARPU, monthly revenue at risk and escalation rate.</li>
-              <li>Broke churn down by plan, acquisition channel and state. The sample was small (21 customers), so I present the findings as directional.</li>
-            </ul>
-            <div class="tags"><span>SQLite</span><span>Pandas</span><span>Seaborn</span><span>KPI design</span></div>
-            <a class="link" href="https://github.com/himanshugit05/Churn_Analysis" target="_blank" rel="noopener">Notebook &amp; SQL on GitHub ↗</a>
-          </div>
-          <div class="project__viz" aria-label="Churn KPIs">
-            <div class="stat"><span class="stat__v mono">28.6%</span><span class="stat__l">overall churn rate</span></div>
-            <div class="stat"><span class="stat__v mono">19%</span><span class="stat__l">support escalation rate</span></div>
-            <div class="bars">
-              <p class="bars__title">Churn by plan</p>
-              <div class="bar"><span class="bar__l">Basic</span><span class="bar__track"><span class="bar__fill bar__fill--bad" style="--w:60%"></span></span><span class="bar__v mono">60%</span></div>
-              <div class="bar"><span class="bar__l">Premium</span><span class="bar__track"><span class="bar__fill" style="--w:14%"></span></span><span class="bar__v mono">14%</span></div>
-              <p class="bars__title">Churn by acquisition channel</p>
-              <div class="bar"><span class="bar__l">Referral</span><span class="bar__track"><span class="bar__fill bar__fill--bad" style="--w:83%"></span></span><span class="bar__v mono">83%</span></div>
-              <div class="bar"><span class="bar__l">Organic</span><span class="bar__track"><span class="bar__fill" style="--w:0.5%"></span></span><span class="bar__v mono">0%</span></div>
+            <p class="card__q">Which customers leave, and how much revenue walks out with them?</p>
+            <div class="churn">
+              <div class="churn__kpis">
+                <div><b class="mono">28.6%</b><span>churn rate</span></div>
+                <div><b class="mono">18.85</b><span>ARPU / month</span></div>
+                <div><b class="mono">19%</b><span>escalation rate</span></div>
+              </div>
+              <div class="seg seg--small" aria-label="Segment churn by">
+                <span class="seg__label">Churn by</span>
+                <button class="seg__btn is-on" data-churn="plan">Plan</button>
+                <button class="seg__btn" data-churn="channel">Channel</button>
+                <button class="seg__btn" data-churn="state">State</button>
+              </div>
+              <div class="hbars" id="churnBars"></div>
+              <p class="churn__insight" id="churnInsight"></p>
             </div>
-          </div>
-        </article>
+            <ul class="mini-list">
+              <li>Joined 3 SQLite tables; caught a <b>one-to-many join that duplicated customers</b></li>
+              <li>Small sample (21 customers), so I report the results as directional, not definitive</li>
+            </ul>
+            <a class="link" href="https://github.com/himanshugit05/Churn_Analysis" target="_blank" rel="noopener">Notebook &amp; SQL ↗</a>
+          </article>
 
-        <article class="project project--wide">
-          <div class="project__body">
-            <div class="project__meta"><span class="pill">Deep learning · Risk</span><span class="mono muted">2026</span></div>
+          <!-- Fraud -->
+          <article class="card card--fraud spot reveal" data-skills="Python TensorFlow scikit-learn EDA">
+            <div class="card__head">
+              <span class="pill">Deep learning · Risk</span><span class="mono dim">2026</span>
+            </div>
             <h3>Credit Card Fraud Detection</h3>
-            <p class="project__q">Question: <i>how do you catch 1 fraud in 578 transactions without flooding the team with false alarms?</i></p>
-            <ul class="bullets">
-              <li>Worked on 284,807 real European card transactions, of which only 0.17% are fraud. I removed 1,081 duplicates and used a stratified 80/20 split.</li>
-              <li>Compared class weights against SMOTE for the imbalance, and Adam, SGD and RMSprop as optimisers, in a regularised neural network (BatchNorm, Dropout, L2).</li>
-              <li>Treated recall as the main metric, because 99.8% accuracy is meaningless here. Threshold tuning maps the trade-off between frauds caught and customers wrongly flagged.</li>
-            </ul>
-            <div class="tags"><span>TensorFlow/Keras</span><span>SMOTE</span><span>PR-AUC</span><span>Threshold tuning</span></div>
-            <a class="link" href="https://github.com/himanshugit05/Credit-card-fraud-detection" target="_blank" rel="noopener">Notebook on GitHub ↗</a>
-          </div>
-          <div class="project__viz">
-            <div class="stat-row">
-              <div class="stat"><span class="stat__v mono">83%</span><span class="stat__l">frauds caught (recall)</span></div>
-              <div class="stat"><span class="stat__v mono">0.69</span><span class="stat__l">PR-AUC · 415× random</span></div>
+            <p class="card__q">Catching 1 fraud in 578 transactions without flooding the team with false alarms.</p>
+            <div class="fraud">
+              <label class="fraud__label" for="thr">Decision threshold <b class="mono" id="thrOut">0.5</b></label>
+              <input type="range" id="thr" min="0.1" max="0.9" step="0.1" value="0.5" />
+              <div class="fraud__scale mono"><span>catch more fraud</span><span>fewer false alarms</span></div>
+              <div class="cm" aria-label="Confusion matrix on 56,746 test transactions">
+                <div class="cm__cell cm__cell--good"><span>Fraud caught</span><b class="mono" id="cmTP">79</b></div>
+                <div class="cm__cell cm__cell--bad"><span>Fraud missed</span><b class="mono" id="cmFN">16</b></div>
+                <div class="cm__cell cm__cell--warn"><span>False alarms</span><b class="mono" id="cmFP">120</b></div>
+                <div class="cm__cell"><span>Correctly cleared</span><b class="mono" id="cmTN">56,531</b></div>
+              </div>
+              <div class="meters">
+                <div class="meter"><span>Recall</span><span class="meter__t"><span class="meter__f" id="mRec"></span></span><b class="mono" id="vRec">-</b></div>
+                <div class="meter"><span>Precision</span><span class="meter__t"><span class="meter__f meter__f--b" id="mPre"></span></span><b class="mono" id="vPre">-</b></div>
+                <div class="meter"><span>F1</span><span class="meter__t"><span class="meter__f meter__f--c" id="mF1"></span></span><b class="mono" id="vF1">-</b></div>
+              </div>
             </div>
-            <figure class="figure figure--tight">
-              <div class="figure__frame"><img src="assets/img/fraud_pr.png" alt="Precision-recall curve with AP 0.69, and precision, recall and F1 plotted against decision threshold." loading="lazy" /></div>
-            </figure>
-          </div>
-        </article>
+            <p class="mini">284,807 transactions · class weights vs SMOTE · Adam/SGD/RMSprop · <b>PR-AUC 0.69 (415× random)</b></p>
+            <a class="link" href="https://github.com/himanshugit05/Credit-card-fraud-detection" target="_blank" rel="noopener">Notebook ↗</a>
+          </article>
 
-        <div class="grid3">
-          <article class="card">
-            <div class="project__meta"><span class="pill">Finance</span><span class="mono muted">Dec 2025</span></div>
-            <h3>Mean-Variance Portfolio Optimizer</h3>
-            <p>Max-Sharpe allocation across 5 NSE ETFs (Nifty, Next 50, Bank, IT, Gold) using SLSQP, with no shorting and a 50% cap per asset.</p>
-            <p class="card__insight"><b>Insight:</b> because gold moves weakly with equities, the optimiser put ~47% into it. Diversification beat sector bets.</p>
-            <p class="mono small muted">In-sample: 18.0% return · 9.3% vol · Sharpe 1.54</p>
+          <!-- Mean-variance -->
+          <article class="card card--mv spot reveal" data-skills="Python SciPy Finance">
+            <div class="card__head"><span class="pill">Finance</span><span class="mono dim">Dec 2025</span></div>
+            <h3>Mean-Variance Optimizer</h3>
+            <div class="donut-wrap">
+              <svg class="donut" id="donut" viewBox="0 0 120 120" aria-label="Optimal allocation donut chart"></svg>
+              <div class="donut__center"><b class="mono" id="donutVal">46.8%</b><span id="donutLbl">Gold</span></div>
+            </div>
+            <ul class="legend" id="donutLegend"></ul>
+            <p class="mini">Max-Sharpe (SLSQP) over 5 NSE ETFs. Gold barely moves with equities, so the optimiser gave it ~47%. <span class="dim">In-sample Sharpe 1.54.</span></p>
             <a class="link" href="https://github.com/himanshugit05/portfolio_optimization_using_python" target="_blank" rel="noopener">GitHub ↗</a>
           </article>
-          <article class="card">
-            <div class="project__meta"><span class="pill">Time series</span><span class="mono muted">2025</span></div>
-            <h3>Bitcoin Price Forecasting (ARIMA)</h3>
-            <p>Checked BTC-USD for stationarity, differenced it and fitted ARIMA(4,1,2), then compared the result with an automatic order search (auto_arima) chosen by AIC.</p>
-            <p class="card__insight"><b>Result:</b> 1.4% MAPE on a short out-of-sample window. Good enough for short-horizon trend direction, not for trading.</p>
-            <p class="mono small muted">statsmodels · pmdarima · yfinance</p>
+
+          <!-- ARIMA -->
+          <article class="card card--arima spot reveal" data-skills="Python statsmodels TimeSeries">
+            <div class="card__head"><span class="pill">Time series</span><span class="mono dim">2025</span></div>
+            <h3>Bitcoin Forecasting with ARIMA</h3>
+            <div class="big-num"><b class="mono">1.4%</b><span>MAPE, short out-of-sample window</span></div>
+            <p class="mini">Stationarity checks → differencing → ARIMA(4,1,2), compared with an auto_arima search by AIC. Good for short-term trend direction, not for trading.</p>
             <a class="link" href="https://github.com/himanshugit05/ARIMA-BTC-Prediction" target="_blank" rel="noopener">GitHub ↗</a>
           </article>
-          <article class="card">
-            <div class="project__meta"><span class="pill">Computer vision · ML</span><span class="mono muted">2026</span></div>
-            <h3>Javelin Throw Distance from Video</h3>
-            <p>YOLOv8 pose estimation pulls body measurements (wrist speed, elbow angle, release height) from throw videos. A Random Forest then predicts the distance.</p>
-            <p class="card__insight"><b>Twist:</b> labelled real throws were scarce, so I added synthetic samples for training and kept the real throws as the test set.</p>
-            <div class="figure__frame figure__frame--mini"><img src="assets/img/javelin_pred.png" alt="Predicted vs real javelin throw distance scatter plot, 72–88 m." loading="lazy" /></div>
+
+          <!-- Javelin -->
+          <article class="card card--jav spot reveal" data-skills="Python scikit-learn CV">
+            <div class="card__head"><span class="pill">Computer vision · ML</span><span class="mono dim">2026</span></div>
+            <h3>Javelin Distance from Video</h3>
+            <p class="mini">YOLOv8 pose estimation extracts wrist speed, elbow angle and release height, then a Random Forest predicts the throw distance. Real labels were scarce, so I trained on synthetic samples and <b>tested on real throws only</b>.</p>
+            <div class="jav-img"><img src="assets/img/javelin_pred.png" alt="Predicted vs real throw distance scatter plot, 72 to 88 metres" loading="lazy" /></div>
             <a class="link" href="https://github.com/himanshugit05/Javelin_throw_project" target="_blank" rel="noopener">GitHub ↗</a>
           </article>
         </div>
@@ -258,59 +329,52 @@
     <!-- SKILLS -->
     <section class="section" id="skills">
       <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">03 · Toolkit</p>
-          <h2>What I work with</h2>
-        </div>
-        <div class="skills">
-          <div class="skill"><h3>Data &amp; querying</h3><p>SQL (joins, CTEs, aggregations), Python, Pandas, NumPy, data cleaning, EDA, feature engineering</p></div>
-          <div class="skill"><h3>Statistics &amp; ML</h3><p>scikit-learn, statsmodels, SciPy, XGBoost, Random Forest, ARIMA, HMM / GMM, imbalanced learning</p></div>
-          <div class="skill"><h3>Finance &amp; quant</h3><p>Portfolio optimisation, efficient frontier, Sharpe / Sortino, covariance, Black-Litterman, walk-forward backtesting, drawdown and risk analysis</p></div>
-          <div class="skill"><h3>BI &amp; communication</h3><p>Power BI, Excel, Matplotlib, Seaborn, Streamlit, KPI dashboards, writing up results for non-technical readers</p></div>
-          <div class="skill"><h3>Engineering</h3><p>Git / GitHub, pytest, FastAPI, React + TypeScript, C++, reproducible pipelines</p></div>
-          <div class="skill"><h3>Coursework</h3><p>Machine Learning, Time Series Analysis, Probability &amp; Statistics, Linear Algebra, Optimization, DBMS, DSA</p></div>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>03</span> Toolkit</p>
+          <h2>Skills, <em>with proof</em></h2>
+          <p class="sec-sub">Click a skill to see where I've actually used it.</p>
+        </header>
+        <div class="skills reveal">
+          <div class="chips" id="chips" role="listbox" aria-label="Skills"></div>
+          <div class="proof spot" id="proof" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section section--alt" id="about">
+    <section class="section" id="about">
       <div class="wrap about">
-        <div>
-          <p class="kicker">04 · About</p>
-          <h2>Code and spreadsheets, and the business question behind both.</h2>
-          <p>I'm a B.Tech student in Communication &amp; Computer Engineering at LNMIIT Jaipur, graduating in May 2027. I'm drawn to roles where analysis directly drives an investment or business decision, and where "are we sure?" is a welcome question.</p>
-          <p>Outside the data: I've represented committees on economic and technology policy at <b>LNMIIT Model UN</b>, served as <b>School House Captain</b> leading 200+ students, and placed <b>top 3 statewide in competitive abacus</b>.</p>
+        <div class="reveal">
+          <p class="kicker"><span>04</span> About</p>
+          <h2>Code, spreadsheets, <em>and the question behind both.</em></h2>
+          <p class="about__p">I'm a B.Tech student in Communication &amp; Computer Engineering at LNMIIT Jaipur. I'm drawn to roles where analysis directly drives an investment or business decision, and where "are we sure?" is a welcome question.</p>
+          <p class="about__p">I write up my work for non-technical readers too. My regime research became a 61-page report for my professor, and a paper is in progress.</p>
         </div>
-        <ol class="timeline">
-          <li>
-            <span class="mono muted">2023 – 2027</span>
-            <h3>B.Tech, Communication &amp; Computer Engg.</h3>
-            <p>LNM Institute of Information Technology, Jaipur · GPA 7.8/10</p>
-          </li>
-          <li>
-            <span class="mono muted">Class XII</span>
-            <h3>96.4%</h3>
-            <p>Class X: 95.6% · District-level Olympiad recognition in Mathematics &amp; Science</p>
-          </li>
+        <ol class="timeline reveal">
+          <li><span class="mono dim">2023 – 2027</span><h3>B.Tech, Communication &amp; Computer Engg.</h3><p>LNM Institute of Information Technology, Jaipur · GPA 7.8/10</p></li>
+          <li><span class="mono dim">School</span><h3>Class XII 96.4% · Class X 95.6%</h3><p>District-level Olympiad recognition in Mathematics &amp; Science</p></li>
+          <li><span class="mono dim">Leadership</span><h3>House Captain · MUN Delegate</h3><p>Led 200+ students; debated economic &amp; technology policy at LNMIIT MUN</p></li>
+          <li><span class="mono dim">Fun fact</span><h3>Top 3 statewide in competitive abacus</h3><p>State-level competition</p></li>
         </ol>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="wrap contact__inner">
-        <p class="kicker">05 · Contact</p>
-        <h2>Hiring for an analyst role? Let's talk.</h2>
-        <p class="section__sub">I usually reply within a day.</p>
-        <div class="contact__actions">
-          <a class="btn btn--solid btn--lg" href="mailto:himanshu17apr@gmail.com">himanshu17apr@gmail.com</a>
-          <button class="btn btn--lg" id="copyEmail" data-email="himanshu17apr@gmail.com">Copy email</button>
-        </div>
-        <div class="contact__links">
-          <a href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-          <a href="https://linkedin.com/in/himanshu-gupta-46b7b0282" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/himanshugit05" target="_blank" rel="noopener">GitHub</a>
+      <div class="wrap">
+        <div class="contact__card spot reveal">
+          <p class="kicker"><span>05</span> Contact</p>
+          <h2>Hiring an analyst? <em>Let's talk.</em></h2>
+          <p class="sec-sub">I usually reply within a day.</p>
+          <div class="contact__actions">
+            <a class="btn btn--primary btn--lg" href="mailto:himanshu17apr@gmail.com">Email me</a>
+            <button class="btn btn--lg" id="copyEmail" data-email="himanshu17apr@gmail.com"><span class="mono">himanshu17apr@gmail.com</span> <span class="copy-ico" aria-hidden="true">⧉</span></button>
+          </div>
+          <div class="contact__links">
+            <a href="assets/Himanshu_Gupta_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+            <a href="https://linkedin.com/in/himanshu-gupta-46b7b0282" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/himanshugit05" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
@@ -318,12 +382,25 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <span>© 2026 Himanshu Gupta</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© 2026 Himanshu Gupta · Built from scratch with HTML, CSS, JS &amp; ECharts</span>
+      <span class="mono dim">Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span>
     </div>
   </footer>
 
+  <!-- Command palette -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk__backdrop" data-close></div>
+    <div class="cmdk__box" role="dialog" aria-modal="true" aria-label="Command menu">
+      <input id="cmdInput" type="text" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands" />
+      <ul id="cmdList" role="listbox"></ul>
+      <p class="cmdk__foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="main.js"></script>
+
+  <script src="assets/regime_data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
